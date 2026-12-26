@@ -1,0 +1,39 @@
+:root {
+  --ii-paper:#d6d2bb;
+  --ii-light:#e4e0cc;
+  --ii-ivory:#f5f1e3;
+  --ii-ink:#14120d;
+  --ii-signal:#ff5c26;
+  --ii-green:#62c866;
+  --ii-blue:#a9c5ff;
+  --ii-yellow:#f5c533;
+  --ii-line:3px solid var(--ii-ink);
+  --ii-beat:535.714ms;
+  --ii-spring:cubic-bezier(.3,1.7,.5,1);
+}
+.ii-panel,.ii-button,.ii-tag {
+  background:var(--ii-light);
+  color:var(--ii-ink);
+  border:var(--ii-line);
+  padding:1rem;
+  box-shadow:5px 5px var(--ii-ink);
+}
+.ii-button,.ii-tag {
+  display:inline-block;
+  background:var(--ii-signal);
+  font:900 1rem/1.2 "Arial Black",sans-serif;
+  padding:.75rem 1rem;
+  text-decoration:none;
+}
+.ii-button {cursor:pointer;transition:transform .22s var(--ii-spring),box-shadow .2s}
+.ii-button:hover {transform:translate(-2px,-2px);box-shadow:7px 7px var(--ii-ink)}
+.ii-button:active {transform:translate(5px,5px);box-shadow:none}
+.ii-tag {background:var(--ii-yellow);transform:rotate(-4deg)}
+@keyframes ii-pop {from{transform:scale(.65) rotate(-6deg);opacity:0}}
+@keyframes ii-beat {0%,100%{transform:scale(1.075)} 45%,92%{transform:scale(1)}}
+@keyframes ii-boil {33%{translate:2px -1px;rotate:1deg}66%{translate:-1px 1px;rotate:-1deg}}
+@media (prefers-reduced-motion:no-preference){
+  .ii-pop {animation:ii-pop .6s var(--ii-spring)}
+  .ii-beat {animation:ii-beat var(--ii-beat) infinite}
+  .ii-boil {animation:ii-boil .42857s steps(1) infinite}
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink Impact — 웹과 모션 디자인 키트</title>
+<link rel="stylesheet" href="ink.css">
+<style>
+body{max-width:1120px;margin:auto;padding:3vw;background:var(--ii-paper);font:700 16px sans-serif;color:var(--ii-ink)}
+header,footer,section,nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+h1{font:1000 clamp(24px,5vw,68px)/1 "Arial Black",sans-serif;letter-spacing:-.06em;margin:20px 0}
+main{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:16px 0 32px}
+video{display:block;width:100%;border-bottom:var(--ii-line)}
+figure{padding:0!important;margin:0;align-self:start}
+nav{padding:16px}
+aside{display:grid;align-content:space-between;gap:24px}
+#colors{display:grid;grid-template-columns:1fr 1fr;gap:12px}#colors button{padding:.7rem .3rem;font: bold 14px monospace}
+img{width:80px;max-width:22vw}
+footer{border-top:var(--ii-line);padding:20px 0}
+a{color:inherit}
+.paused *{animation-play-state:paused!important}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>INK IMPACT</h1><span class="ii-tag">112 BPM / VOL. 01</span></header>
+<main>
+<figure class="ii-panel"><video loop muted playsinline poster="assets/poster.png" src="assets/impact.mp4" aria-label="IMPACT 타이틀 모션"></video>
+<nav><button class="ii-button" id="play">재생 ▶</button><a href="assets/impact.mp4" download>MP4 다운로드 ↓</a></nav></figure>
+<aside class="ii-panel">
+<strong>01　/　버튼 강조색 선택</strong>
+<section id="colors"></section>
+<strong>02　/　SVG 다운로드</strong>
+<section>
+<a download href="assets/burst.svg"><img class="ii-beat" src="assets/burst.svg" alt="폭발"></a>
+<a download href="assets/seal.svg"><img class="ii-boil" src="assets/seal.svg" alt="씰"></a>
+<a download href="assets/spark.svg"><img class="ii-beat" src="assets/spark.svg" alt="별"></a>
+</section>
+<a class="ii-button ii-pop" download href="ink.css">웹 스타일 받기 ↓</a>
+</aside></main>
+<footer>INK IMPACT　 /　 WEB + MOTION <a href="https://github.com/tntman715/ink-impact">GitHub ↗</a></footer>
+<script>
+const video=document.querySelector('video'), toggle=document.querySelector('#play')
+function sync(){
+  toggle.textContent=video.paused?'재생 ▶':'일시정지 Ⅱ'
+  document.body.classList.toggle('paused',video.paused)
+}
+video.onplay=video.onpause=sync
+toggle.onclick=()=>video.paused?video.play():video.pause()
+sync()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(sync)
+for(const hex of ['#ff5c26','#62c866','#a9c5ff','#f5c533']){
+  const button=document.createElement('button')
+  button.className='ii-button'
+  button.style.background=hex
+  button.textContent=hex
+  button.onclick=()=>document.body.style.setProperty('--ii-signal',hex)
+  document.querySelector('#colors').append(button)
+}
+</script>
+</html>
